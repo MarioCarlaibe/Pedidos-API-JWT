@@ -1,0 +1,45 @@
+@baseUrl = http://127.0.0.1:3000
+
+### Cadastrar Ana
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"username": "ana", "password": "senha-exemplo-ana"}
+
+### Login da Ana
+# @name loginAna
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{"username": "ana", "password": "senha-exemplo-ana"}
+
+### Criar pedido da Ana, depois do login
+POST {{baseUrl}}/orders
+Authorization: Bearer {{loginAna.response.body.$.data.token}}
+Content-Type: application/json
+
+{"description": "Dois cadernos e uma caneta"}
+
+### Listar pedidos da Ana
+GET {{baseUrl}}/orders
+Authorization: Bearer {{loginAna.response.body.$.data.token}}
+
+### Cadastrar Bruno
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"username": "bruno", "password": "senha-exemplo-bruno"}
+
+### Login do Bruno
+# @name loginBruno
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{"username": "bruno", "password": "senha-exemplo-bruno"}
+
+### Listar os pedidos do Bruno. Uma conta nova recebe lista vazia
+GET {{baseUrl}}/orders
+Authorization: Bearer {{loginBruno.response.body.$.data.token}}
+
+### Confirmar que a rota exige autenticação. Esperado 401
+GET {{baseUrl}}/orders
